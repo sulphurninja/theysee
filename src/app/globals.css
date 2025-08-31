@@ -1,0 +1,430 @@
+@import "tailwindcss";
+
+:root {
+  --primary-black: #0a0a0a;
+  --exhibition-dark: #1a1a1a;
+  --atelier-light: #f8f8f8;
+  --terracotta: #d4704a;
+  --indigo: #4338ca;
+  --emerald: #059669;
+  --gold: #d97706;
+  --crimson: #dc2626;
+  --warm-gray: #78716c;
+  --paper-texture: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --grain-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+body {
+  background: var(--primary-black);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-optical-sizing: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--paper-texture), var(--grain-texture);
+  pointer-events: none;
+  z-index: 0;
+  animation: subtleFloat 20s ease-in-out infinite;
+}
+
+/* ============= LIVING GRADIENTS ============= */
+.living-gradient {
+  background: linear-gradient(45deg, 
+    var(--terracotta) 0%, 
+    var(--indigo) 25%, 
+    var(--emerald) 50%, 
+    var(--gold) 75%, 
+    var(--crimson) 100%);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 50%; }
+  50% { background-position: 50% 100%; }
+  75% { background-position: 50% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============= CINEMATIC TYPOGRAPHY ============= */
+.manifesto-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, 
+    #ffffff 0%, 
+    var(--terracotta) 30%, 
+    var(--indigo) 60%, 
+    var(--crimson) 100%);
+  background-size: 300% 300%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: titleShimmer 8s ease-in-out infinite;
+  position: relative;
+}
+
+@keyframes titleShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.morphing-text {
+  font-variation-settings: "wght" 400, "wdth" 100;
+  transition: font-variation-settings 0.8s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.morphing-text:hover {
+  font-variation-settings: "wght" 700, "wdth" 125;
+}
+
+/* ============= IMMERSIVE SECTIONS ============= */
+.exhibition-section {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, 
+    rgba(26, 26, 26, 0.9) 0%, 
+    var(--primary-black) 70%);
+}
+
+.exhibition-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, transparent 30%, rgba(212, 112, 74, 0.05) 50%, transparent 70%),
+    linear-gradient(-45deg, transparent 30%, rgba(67, 56, 202, 0.05) 50%, transparent 70%);
+  animation: atmosphericShift 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes atmosphericShift {
+  0%, 100% { opacity: 0.3; transform: rotate(0deg) scale(1); }
+  50% { opacity: 0.6; transform: rotate(2deg) scale(1.1); }
+}
+
+/* ============= PRODUCT SHOWCASE SYSTEM ============= */
+.gallery-installation {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.05) 0%, 
+    rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 1s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.gallery-installation:hover {
+  transform: perspective(1000px) rotateX(2deg) translateY(-10px);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(212, 112, 74, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.product-spotlight {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.product-spotlight::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(212, 112, 74, 0.1), transparent);
+  animation: spotlightRotate 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spotlightRotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ============= INTERACTIVE ELEMENTS ============= */
+.ink-flow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), 
+    rgba(212, 112, 74, 0.3) 0%, 
+    rgba(212, 112, 74, 0.1) 30%, 
+    transparent 70%);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(60px) rotateX(10deg);
+  transition: all 1.2s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+}
+
+/* ============= FLOATING UI ELEMENTS ============= */
+.floating-cart {
+  position: fixed;
+  top: 50%;
+  right: -320px;
+  transform: translateY(-50%);
+  width: 320px;
+  height: 70vh;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px 0 0 24px;
+  transition: right 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+  z-index: 100;
+}
+
+.floating-cart.open {
+  right: 0;
+}
+
+.mood-card {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.mood-card:hover {
+  transform: scale(1.05) rotateZ(1deg);
+}
+
+/* ============= GALLERY-INSPIRED ENHANCEMENTS ============= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-grid.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 4/5;
+  cursor: pointer;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.gallery-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+}
+
+.gallery-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.gallery-card:hover::before {
+  transform: translateX(100%);
+}
+
+.museum-plaque {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 16px;
+  transform: translateY(100%);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-card:hover .museum-plaque {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ============= BUTTON SYSTEM ============= */
+.btn-cinematic {
+  position: relative;
+  padding: 1rem 2.5rem;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.btn-cinematic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(212, 112, 74, 0.4), 
+    transparent);
+  transition: left 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.btn-cinematic:hover {
+  border-color: var(--terracotta);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(212, 112, 74, 0.3);
+}
+
+.btn-cinematic:hover::before {
+  left: 100%;
+}
+
+.btn-primary-art {
+  background: linear-gradient(135deg, 
+    var(--terracotta) 0%, 
+    var(--crimson) 100%);
+  border: none;
+  color: #ffffff;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.btn-primary-art:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(212, 112, 74, 0.4);
+}
+
+/* ============= RESPONSIVE DESIGN ============= */
+@media (max-width: 768px) {
+  .manifesto-title {
+    font-size: clamp(1.5rem, 8vw, 3rem);
+  }
+  
+  .exhibition-section {
+    min-height: 80vh;
+    padding: 2rem 0;
+  }
+  
+  .floating-cart {
+    width: 100vw;
+    right: -100vw;
+    border-radius: 24px 24px 0 0;
+    top: auto;
+    bottom: -70vh;
+    height: 70vh;
+    transform: none;
+  }
+  
+  .floating-cart.open {
+    right: 0;
+    bottom: 0;
+  }
+  
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .mood-card:hover {
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-installation:hover {
+    transform: translateY(-5px);
+  }
+  
+  .btn-cinematic,
+  .btn-primary-art {
+    padding: 0.75rem 2rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ============= PERFORMANCE OPTIMIZATIONS ============= */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(0.5deg); }
+}
+
+/* ============= ACCESSIBILITY ============= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============= DARK MODE TOGGLE ============= */
+.atelier-mode {
+  background: var(--atelier-light);
+  color: var(--primary-black);
+}
+
+/* ============= FOCUS STYLES ============= */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
